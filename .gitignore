@@ -1,6 +1,5 @@
 env
 
 db.sqlite3
-
-runserver.bat
-venvtest.bat
+.venv
+**/__pycache__

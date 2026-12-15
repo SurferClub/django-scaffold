@@ -1,0 +1,11 @@
+from python:3.12-slim as build
+COPY --from=ghcr.io/astral-sh/uv /uv /uvx /bin/
+
+WORKDIR /app
+COPY . .
+
+RUN --mount=type=bind,source=pyproject.toml,target=pyproject.toml\
+    uv lock\
+    uv sync --frozen
+
+ENTRYPOINT [ "uv" , "run" ,"manage.py" , "runserver" ]

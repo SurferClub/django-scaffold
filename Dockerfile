@@ -10,10 +10,4 @@ RUN --mount=type=bind,source=pyproject.toml,target=pyproject.toml\
     uv lock\
     uv sync --frozen
 
-<<<<<<< HEAD
-=======
-EXPOSE 8000
-
-
->>>>>>> d76d7fc (docker labels)
 ENTRYPOINT [ "uv" , "run" ,"manage.py" , "runserver" ]

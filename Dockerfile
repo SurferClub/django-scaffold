@@ -1,6 +1,8 @@
 FROM python:3.12-slim as build
 COPY --from=ghcr.io/astral-sh/uv /uv /uvx /bin/
 
+ENV UV_PROJECT_ENVIRONMENT=/usr/local
+
 LABEL com.haram.www="0.0.1-beta"
 
 WORKDIR /app

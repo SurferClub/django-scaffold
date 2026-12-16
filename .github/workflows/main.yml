@@ -25,3 +25,6 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: user/app:latest
+      - name: workdir
+        run: |
+          ls -la

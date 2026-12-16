@@ -7,7 +7,7 @@ WORKDIR /app
 COPY . .
 
 RUN --mount=type=bind,source=pyproject.toml,target=pyproject.toml\
-    uv lock\
+    --mount=type=bind,source=pyproject.toml,target=uv.lock\
     uv sync --frozen
 
 ENTRYPOINT [ "uv" , "run" ,"manage.py" , "runserver" ]

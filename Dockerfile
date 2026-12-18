@@ -7,7 +7,11 @@ WORKDIR /app
 COPY . .
 
 RUN --mount=type=bind,source=pyproject.toml,target=pyproject.toml\
+    --mount=type=cache,target=/root/.cache/uv \
     --mount=type=bind,source=uv.lock,target=uv.lock\
     uv sync --frozen
 
-ENTRYPOINT [ "uv" , "run" ,"manage.py" , "runserver" ]
+RUN uv run manage.py makemigrations && \
+    uv run manage.py migrate
+
+ENTRYPOINT [ "uv" , "run" ,"manage.py" , "runserver", "8000" ]

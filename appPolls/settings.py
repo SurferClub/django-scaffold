@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-_)8+(1i2!lvsn*&nm&jms)(5kue)i^ny)igee)#!ii)*y*rd-u
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = False
 
-ALLOWED_HOSTS = ['.haram.lat']
+ALLOWED_HOSTS = ['.haram.lat','localhost']
 
 
 # Application definition
